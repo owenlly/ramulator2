@@ -27,6 +27,7 @@ target_sources(
 
   impl/plugin/trace_recorder.cpp
   impl/plugin/cmd_counter.cpp
+  impl/plugin/request_distribution.cpp
   impl/plugin/para.cpp
   impl/plugin/graphene.cpp
   impl/plugin/oracle_rh.cpp

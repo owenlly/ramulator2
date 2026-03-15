@@ -123,4 +123,106 @@ class MOP4CLXOR final : public LinearMapperBase, public Implementation {
     }
 };
 
+
+class MOP4CLXORRowBits final : public LinearMapperBase, public Implementation {
+  RAMULATOR_REGISTER_IMPLEMENTATION(
+    IAddrMapper,
+    MOP4CLXORRowBits,
+    "MOP4CLXORRowBits",
+    "Applies a MOP4CLXOR variant that also XORs selected row bits into channel, bankgroup, and bank."
+  );
+
+  private:
+    int m_channel_bits_idx = -1;
+    int m_rank_bits_idx = -1;
+    int m_bankgroup_bits_idx = -1;
+    int m_bank_bits_idx = -1;
+
+  public:
+    void init() override { };
+
+    void setup(IFrontEnd* frontend, IMemorySystem* memory_system) override {
+      LinearMapperBase::setup(frontend, memory_system);
+
+      m_channel_bits_idx = m_dram->m_levels("channel");
+      m_rank_bits_idx = m_dram->m_levels("rank");
+      m_bankgroup_bits_idx = m_dram->m_levels("bankgroup");
+      m_bank_bits_idx = m_dram->m_levels("bank");
+
+      if (m_addr_bits[m_channel_bits_idx] != 1 ||
+          m_addr_bits[m_bankgroup_bits_idx] != 1 ||
+          m_addr_bits[m_bank_bits_idx] != 3 ||
+          m_addr_bits[m_col_bits_idx] != 7 ||
+          m_addr_bits[m_row_bits_idx] != 18) {
+        throw std::runtime_error(
+          "MOP4CLXORRowBits requires channel=1 bit, bankgroup=1 bit, bank=3 bits, column=7 bits, and row=18 bits."
+        );
+      }
+    }
+
+    void apply(Request& req) override {
+      req.addr_vec.resize(m_num_levels, -1);
+      Addr_t addr = req.addr >> m_tx_offset;
+
+      const int col_low = slice_lower_bits(addr, 2);
+      const int ch_raw = slice_lower_bits(addr, 1);
+      const int bg_raw = slice_lower_bits(addr, 1);
+      const int bank_raw = slice_lower_bits(addr, 3);
+      const int col_high = slice_lower_bits(addr, 5);
+      const int row = slice_lower_bits(addr, 18);
+
+      const int channel = ch_raw ^ (col_low & 0x1) ^ ((row >> 3) & 0x1);
+      const int bankgroup = bg_raw ^ ((col_low >> 1) & 0x1) ^ ((row >> 4) & 0x1);
+      const int bank = bank_raw ^ (row & 0x7);
+      const int column = col_low | (col_high << 2);
+
+      req.addr_vec[m_channel_bits_idx] = channel;
+      req.addr_vec[m_rank_bits_idx] = 0;
+      req.addr_vec[m_bankgroup_bits_idx] = bankgroup;
+      req.addr_vec[m_bank_bits_idx] = bank;
+      req.addr_vec[m_row_bits_idx] = row;
+      req.addr_vec[m_col_bits_idx] = column;
+    }
+};
+
+
+class ChRaBgCoBaRo final : public LinearMapperBase, public Implementation {
+  RAMULATOR_REGISTER_IMPLEMENTATION(
+    IAddrMapper,
+    ChRaBgCoBaRo,
+    "ChRaBgCoBaRo",
+    "Maps physical addresses as channel, rank, bankgroup, column, bank, row after burst offset removal."
+  );
+
+  private:
+    int m_channel_bits_idx = -1;
+    int m_rank_bits_idx = -1;
+    int m_bankgroup_bits_idx = -1;
+    int m_bank_bits_idx = -1;
+
+  public:
+    void init() override { };
+
+    void setup(IFrontEnd* frontend, IMemorySystem* memory_system) override {
+      LinearMapperBase::setup(frontend, memory_system);
+
+      m_channel_bits_idx = m_dram->m_levels("channel");
+      m_rank_bits_idx = m_dram->m_levels("rank");
+      m_bankgroup_bits_idx = m_dram->m_levels("bankgroup");
+      m_bank_bits_idx = m_dram->m_levels("bank");
+    }
+
+    void apply(Request& req) override {
+      req.addr_vec.resize(m_num_levels, -1);
+      Addr_t addr = req.addr >> m_tx_offset;
+
+      req.addr_vec[m_channel_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_channel_bits_idx]);
+      req.addr_vec[m_rank_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_rank_bits_idx]);
+      req.addr_vec[m_bankgroup_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_bankgroup_bits_idx]);
+      req.addr_vec[m_col_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_col_bits_idx]);
+      req.addr_vec[m_bank_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_bank_bits_idx]);
+      req.addr_vec[m_row_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_row_bits_idx]);
+    }
+};
+
 }   // namespace Ramulator
