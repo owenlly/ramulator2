@@ -78,11 +78,17 @@ def extract_metric(stats_path):
 
 def collect_pairs(stats_dir):
     stats_dir = pathlib.Path(stats_dir)
-    linear_files = sorted(stats_dir.glob("ls_*_linear.stats"))
+    linear_files = sorted(list(stats_dir.glob("ls_*_linear.stats")) + list(stats_dir.glob("simpleo3_*_linear.stats")))
     pairs = []
     for linear_path in linear_files:
-        stem = linear_path.name.removeprefix("ls_").removesuffix("_linear.stats")
+        name = linear_path.name
+        if name.startswith("ls_"):
+            stem = name.removeprefix("ls_").removesuffix("_linear.stats")
+        else:
+            stem = name.removesuffix("_linear.stats")
         interleave_path = stats_dir / f"ls_{stem}_interleave.stats"
+        if not interleave_path.exists():
+            interleave_path = stats_dir / f"{stem}_interleave.stats"
         if interleave_path.exists():
             pairs.append((stem, linear_path, interleave_path))
     if not pairs:
@@ -105,6 +111,10 @@ def humanize_workload(stem):
         "mixed4_rw80": "Mixed4 RW80",
         "random_mixed4_rw80": "Random Mixed4 RW80",
         "hybrid50_mixed4_rw80": "Hybrid50 Mixed4 RW80",
+        "simpleo3_mixed4_rw80": "SimpleO3 Mixed4 RW80",
+        "simpleo3_random_mixed4_rw80": "SimpleO3 Random Mixed4 RW80",
+        "simpleo3_hybrid50_mixed4_rw80": "SimpleO3 Hybrid50 Mixed4 RW80",
+        "simpleo3_page_migration_4k_batched": "SimpleO3 Page Migration 4KB Batched",
         "page_migration_4k_batched": "Page Migration 4KB Batched",
     }
     return labels.get(stem, stem)

@@ -1,0 +1,176 @@
+Frontend:
+  impl: SimpleO3
+  memory_access_cycles_recorded_core_0: 2569252
+  cycles_recorded_core_0: 6889846
+  llc_mshr_unavailable: 4791495
+  llc_read_misses: 4146959
+  llc_read_access: 4146959
+  llc_write_misses: 884553
+  llc_write_access: 884553
+  llc_eviction: 207249
+  num_expected_insts: 1000000
+  Translation:
+    impl: NoTranslation
+
+
+MemorySystem:
+  impl: GenericDRAM
+  total_num_other_requests: 0
+  total_num_write_requests: 34372
+  total_num_read_requests: 240015
+  memory_system_cycles: 2583692
+
+  DRAM:
+    impl: DDR5
+    total_rfm_cycles_rank1: 0
+    total_rfm_cycles_rank0: 0
+  AddrMapper:
+    impl: ChRaBgCoBaRo
+
+
+  Controller:
+    impl: Generic
+    id: Channel 0
+    avg_read_latency_0: 174.187973
+    read_queue_len_avg_0: 10.8361778
+    write_queue_len_0: 33749442
+    queue_len_0: 61772924
+    num_other_reqs_0: 0
+    num_write_reqs_0: 25165
+    read_latency_0: 29264277
+    priority_queue_len_avg_0: 0.0101157567
+    row_hits_0: 140278
+    priority_queue_len_0: 26136
+    row_misses_0: 9148
+    row_conflicts_0: 43717
+    read_row_misses_0: 8126
+    queue_len_avg_0: 23.9087811
+    read_row_conflicts_core_0: 38297
+    read_row_hits_0: 121575
+    write_queue_len_avg_0: 13.0624857
+    read_row_conflicts_0: 38297
+    write_row_misses_0: 1022
+    write_row_conflicts_0: 5420
+    read_queue_len_0: 27997346
+    write_row_hits_0: 18703
+    read_row_hits_core_0: 121575
+    read_row_misses_core_0: 8126
+    num_read_reqs_0: 168004
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+    ControllerPlugin:
+      impl: RequestDistribution
+      request_distribution_top25pct_share: 0.32949332615381427
+      request_distribution_top10pct_share: 0.16609541166602809
+      request_distribution_total_reqs: 193142
+      request_distribution_rank_counts:
+        - 193142
+      request_distribution_bank_max: 16074
+      request_distribution_bank_mean: 12071.375
+      request_distribution_nonzero_banks: 16
+      request_distribution_bank_counts:
+        - 16074
+        - 16006
+        - 15807
+        - 15752
+        - 15443
+        - 15289
+        - 15226
+        - 14994
+        - 8834
+        - 8832
+        - 8738
+        - 8576
+        - 8480
+        - 8448
+        - 8435
+        - 8208
+      request_distribution_bank_stddev: 3515.122950819075
+      request_distribution_bank_min: 8208
+      request_distribution_bank_cv: 0.29119490951271704
+      request_distribution_bank_gini: 0.1517588095805158
+      request_distribution_top8_share: 0.64507460831926766
+      request_distribution_top1_share: 0.08322374211719874
+      request_distribution_top4_share: 0.32949332615381427
+
+
+
+  Controller:
+    impl: Generic
+    id: Channel 1
+    read_queue_len_avg_1: 2.09815168
+    priority_queue_len_1: 14868
+    write_queue_len_1: 3709172
+    num_write_reqs_1: 9207
+    row_hits_1: 69883
+    row_misses_1: 2200
+    avg_read_latency_1: 78.3831787
+    queue_len_avg_1: 3.5395155
+    read_queue_len_1: 5420978
+    read_row_misses_1: 2100
+    priority_queue_len_avg_1: 0.00575455604
+    read_row_hits_1: 63113
+    queue_len_1: 9145018
+    read_row_conflicts_1: 6798
+    num_read_reqs_1: 72011
+    num_other_reqs_1: 0
+    row_conflicts_1: 9135
+    write_row_hits_1: 6770
+    write_queue_len_avg_1: 1.43560922
+    write_row_misses_1: 100
+    write_row_conflicts_1: 2337
+    read_row_hits_core_0: 63113
+    read_row_misses_core_0: 2100
+    read_latency_1: 5644451
+    read_row_conflicts_core_0: 6798
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+    ControllerPlugin:
+      impl: RequestDistribution
+      request_distribution_top25pct_share: 0.25851412248516337
+      request_distribution_top10pct_share: 0.12928168632569134
+      request_distribution_total_reqs: 81218
+      request_distribution_rank_counts:
+        - 81218
+      request_distribution_bank_max: 5250
+      request_distribution_bank_mean: 5076.125
+      request_distribution_nonzero_banks: 16
+      request_distribution_bank_counts:
+        - 5250
+        - 5248
+        - 5168
+        - 5116
+        - 4992
+        - 4992
+        - 4980
+        - 4864
+        - 5250
+        - 5248
+        - 5168
+        - 5115
+        - 4992
+        - 4992
+        - 4979
+        - 4864
+      request_distribution_bank_stddev: 131.45953512393081
+      request_distribution_bank_min: 4864
+      request_distribution_bank_cv: 0.025897615823867775
+      request_distribution_bank_gini: 0.014456462853062124
+      request_distribution_top8_share: 0.51174616464330569
+      request_distribution_top1_share: 0.064640843162845671
+      request_distribution_top4_share: 0.25851412248516337
+
+
+
