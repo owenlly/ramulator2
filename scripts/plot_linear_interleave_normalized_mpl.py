@@ -28,8 +28,8 @@ def parse_args():
     )
     parser.add_argument(
         "--output",
-        required=True,
-        help="Output PDF path.",
+        default=None,
+        help="Output PDF path. Defaults to performance_<workload or first workload>.pdf",
     )
     parser.add_argument(
         "--single-panel",
@@ -261,7 +261,14 @@ def main():
         bandwidth_linear.append(1.0)
         bandwidth_interleave.append(interleave_bw / linear_bw)
 
-    output = pathlib.Path(args.output)
+    if args.output:
+        output = pathlib.Path(args.output)
+    else:
+        if len(pairs) == 1:
+            stem = pairs[0][0]
+        else:
+            stem = "linear_vs_interleave"
+        output = pathlib.Path(f"performance_{stem}.pdf")
 
     if args.single_panel:
         if len(workloads) != 1:

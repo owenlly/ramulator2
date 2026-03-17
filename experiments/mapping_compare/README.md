@@ -1,21 +1,17 @@
 # Mapping Compare
 
-This directory currently keeps these experiments:
+This directory now uses a group-based layout:
 
-- `mixed4_rw80`
-- `random_mixed4_rw80`
-- `hybrid50_mixed4_rw80`
-- `simpleo3_mixed4_rw80`
-- `page_migration_4k`
-- `page_migration_4k_batched`
+- [traces](/home/luyi/research/ramulator2/experiments/mapping_compare/traces)
+- [configs](/home/luyi/research/ramulator2/experiments/mapping_compare/configs)
+- [stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats)
+- [plots](/home/luyi/research/ramulator2/experiments/mapping_compare/plots)
 
-Address-mapping definitions are documented in:
+Address-mapping definitions:
 
 - [address_mappings.md](/home/luyi/research/ramulator2/experiments/mapping_compare/address_mappings.md)
 
-## Common Setup
-
-Both experiments use the same DRAM organization:
+Common DRAM setup used by these experiments:
 
 - `DDR5_32Gb_x4`
 - `channel: 2`
@@ -25,237 +21,116 @@ Both experiments use the same DRAM organization:
 - `row: 262144`
 - timing preset: `DDR5_3200AN`
 
-Both experiments compare:
+Mappings:
 
 - `linear` -> `ChRaBgCoBaRo`
 - `interleave` -> `MOP4CLXORRowBits`
 
-## Mixed4 RW80
+## Mixed4
 
-Files:
+Directories:
 
-- trace: [ls_mixed4_rw80_1M.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/ls_mixed4_rw80_1M.trace)
-- configs:
-  - [ddr5_ls_mixed4_rw80_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_mixed4_rw80_linear.yaml)
-  - [ddr5_ls_mixed4_rw80_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_mixed4_rw80_interleave.yaml)
-- stats:
-  - [ls_mixed4_rw80_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_mixed4_rw80_linear.stats)
-  - [ls_mixed4_rw80_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_mixed4_rw80_interleave.stats)
-- plots:
-  - [ls_mixed4_rw80_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_mixed4_rw80_linear_bank_heatmap_percent.pdf)
-  - [ls_mixed4_rw80_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_mixed4_rw80_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_mixed4_single_panel.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_mixed4_single_panel.pdf)
+- [traces/mixed4](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/mixed4)
+- [configs/mixed4](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/mixed4)
+- [stats/mixed4](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/mixed4)
+- [plots/mixed4](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/mixed4)
 
-Trace pattern:
+Representative plots:
 
-- `1,000,000` requests total
-- `64B / 128B / 256B / 4096B = 60% / 20% / 10% / 10%`
-- global `read/write = 80% / 20%`
-- each stride uses a separate address region
+- [performance_linear_vs_interleave_mixed4.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/mixed4/performance_linear_vs_interleave_mixed4.pdf)
+- [performance_linear_vs_interleave_random_mixed4.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/mixed4/performance_linear_vs_interleave_random_mixed4.pdf)
+- [performance_linear_vs_interleave_hybrid50_mixed4.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/mixed4/performance_linear_vs_interleave_hybrid50_mixed4.pdf)
 
-## Random Mixed4 RW80
+Included workloads:
 
-Files:
+- `ls_mixed4_rw80`
+- `ls_random_mixed4_rw80`
+- `ls_hybrid50_mixed4_rw80`
+- `simpleo3_mixed4_rw80`
+- `simpleo3_random_mixed4_rw80`
+- `simpleo3_hybrid50_mixed4_rw80`
 
-- trace: [ls_random_mixed4_rw80_1M.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/ls_random_mixed4_rw80_1M.trace)
-- configs:
-  - [ddr5_ls_random_mixed4_rw80_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_random_mixed4_rw80_linear.yaml)
-  - [ddr5_ls_random_mixed4_rw80_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_random_mixed4_rw80_interleave.yaml)
-- stats:
-  - [ls_random_mixed4_rw80_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_random_mixed4_rw80_linear.stats)
-  - [ls_random_mixed4_rw80_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_random_mixed4_rw80_interleave.stats)
-- plots:
-  - [ls_random_mixed4_rw80_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_random_mixed4_rw80_linear_bank_heatmap_percent.pdf)
-  - [ls_random_mixed4_rw80_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_random_mixed4_rw80_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_random_mixed4_single_panel_mpl.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_random_mixed4_single_panel_mpl.pdf)
+## Page Migration
 
-Trace pattern:
+Directories:
 
-- `1,000,000` requests total
-- same stride mix as `mixed4_rw80`: `64B / 128B / 256B / 4096B = 60% / 20% / 10% / 10%`
-- same global `read/write = 80% / 20%`
-- each stride uses a separate address region
-- unlike `mixed4_rw80`, the next stride stream is chosen from a fixed random shuffle with a deterministic seed
+- [traces/page_migration](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/page_migration)
+- [configs/page_migration](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/page_migration)
+- [stats/page_migration](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/page_migration)
+- [plots/page_migration](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_migration)
 
-## Hybrid50 Mixed4 RW80
+Current focus:
 
-Files:
+- batch-size sweep for `4KB` page migration
+- batch sizes: `1, 2, 4, 8, 16, 32, 64`
 
-- trace: [ls_hybrid50_mixed4_rw80_1M.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/ls_hybrid50_mixed4_rw80_1M.trace)
-- configs:
-  - [ddr5_ls_hybrid50_mixed4_rw80_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_hybrid50_mixed4_rw80_linear.yaml)
-  - [ddr5_ls_hybrid50_mixed4_rw80_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_hybrid50_mixed4_rw80_interleave.yaml)
-- stats:
-  - [ls_hybrid50_mixed4_rw80_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_hybrid50_mixed4_rw80_linear.stats)
-  - [ls_hybrid50_mixed4_rw80_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_hybrid50_mixed4_rw80_interleave.stats)
-- plots:
-  - [ls_hybrid50_mixed4_rw80_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_hybrid50_mixed4_rw80_linear_bank_heatmap_percent.pdf)
-  - [ls_hybrid50_mixed4_rw80_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_hybrid50_mixed4_rw80_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_hybrid50_mixed4_single_panel_mpl.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_hybrid50_mixed4_single_panel_mpl.pdf)
+Representative outputs:
 
-Trace pattern:
+- [sweep_page_migration_batch.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_migration/sweep_page_migration_batch.pdf)
+- [performance_page_migration_supporting_345.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_migration/performance_page_migration_supporting_345.pdf)
+- [summary_supporting_345.csv](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/page_migration/summary_supporting_345.csv)
+- [summary_supporting_345.md](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/page_migration/summary_supporting_345.md)
 
-- `1,000,000` requests total
-- same stride mix as `mixed4_rw80`: `64B / 128B / 256B / 4096B = 60% / 20% / 10% / 10%`
-- same global `read/write = 80% / 20%`
-- `50%` of accesses follow the deterministic stream order from `mixed4_rw80`
-- `50%` of accesses follow the deterministic random order from `random_mixed4_rw80`
+Example heatmaps:
 
-## SimpleO3 Mixed4 RW80
+- [heatmap_ls_page_migration_4k_batch1_linear.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_migration/heatmap_ls_page_migration_4k_batch1_linear.pdf)
+- [heatmap_ls_page_migration_4k_batch1_interleave.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_migration/heatmap_ls_page_migration_4k_batch1_interleave.pdf)
+- [heatmap_ls_page_migration_4k_batch8_linear.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_migration/heatmap_ls_page_migration_4k_batch8_linear.pdf)
+- [heatmap_ls_page_migration_4k_batch8_interleave.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_migration/heatmap_ls_page_migration_4k_batch8_interleave.pdf)
 
-Files:
+## Page Promotion
 
-- trace: [simpleo3_mixed4_rw80_200k.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/simpleo3_mixed4_rw80_200k.trace)
-- configs:
-  - [ddr5_simpleo3_mixed4_rw80_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_simpleo3_mixed4_rw80_linear.yaml)
-  - [ddr5_simpleo3_mixed4_rw80_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_simpleo3_mixed4_rw80_interleave.yaml)
-- stats:
-  - [simpleo3_mixed4_rw80_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/simpleo3_mixed4_rw80_linear.stats)
-  - [simpleo3_mixed4_rw80_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/simpleo3_mixed4_rw80_interleave.stats)
-- plots:
-  - [simpleo3_mixed4_rw80_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/simpleo3_mixed4_rw80_linear_bank_heatmap_percent.pdf)
-  - [simpleo3_mixed4_rw80_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/simpleo3_mixed4_rw80_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_simpleo3_mixed4_single_panel_mpl.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_simpleo3_mixed4_single_panel_mpl.pdf)
+Directories:
 
-Trace pattern:
+- [traces/page_promotion](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/page_promotion)
+- [configs/page_promotion](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/page_promotion)
+- [stats/page_promotion](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/page_promotion)
+- [plots/page_promotion](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_promotion)
 
-- `200,000` SimpleO3 filtered-trace entries
-- each entry has `4` non-memory instructions before the load
-- load addresses follow the same stride mix as `mixed4_rw80`:
-  `64B / 128B / 256B / 4096B = 60% / 20% / 10% / 10%`
-- `20%` of entries include a writeback address in a separate address region
-- `NoTranslation` is used so the trace addresses are the physical addresses seen by the mapper
+Available promotion concurrency patterns:
 
-## SimpleO3 Random Mixed4 RW80
+- `page_concurrency_*`
+  line-by-line round-robin across active pages
+- `page_chunk8_concurrency_*`
+  chunked round-robin, `8` cache lines per page before switching
+- `page_serial_concurrency_*`
+  one page at a time, then switch pages
 
-Files:
+Sweep plots:
 
-- trace: [simpleo3_random_mixed4_rw80_200k.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/simpleo3_random_mixed4_rw80_200k.trace)
-- configs:
-  - [ddr5_simpleo3_random_mixed4_rw80_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_simpleo3_random_mixed4_rw80_linear.yaml)
-  - [ddr5_simpleo3_random_mixed4_rw80_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_simpleo3_random_mixed4_rw80_interleave.yaml)
-- stats:
-  - [simpleo3_random_mixed4_rw80_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/simpleo3_random_mixed4_rw80_linear.stats)
-  - [simpleo3_random_mixed4_rw80_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/simpleo3_random_mixed4_rw80_interleave.stats)
-- plots:
-  - [simpleo3_random_mixed4_rw80_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/simpleo3_random_mixed4_rw80_linear_bank_heatmap_percent.pdf)
-  - [simpleo3_random_mixed4_rw80_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/simpleo3_random_mixed4_rw80_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_simpleo3_random_mixed4_single_panel_mpl.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_simpleo3_random_mixed4_single_panel_mpl.pdf)
+- [sweep_page_concurrency.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_promotion/sweep_page_concurrency.pdf)
+- [sweep_page_chunk8_concurrency.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_promotion/sweep_page_chunk8_concurrency.pdf)
+- [sweep_page_serial_concurrency.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/page_promotion/sweep_page_serial_concurrency.pdf)
 
-Trace pattern:
+Summary tables:
 
-- `200,000` SimpleO3 filtered-trace entries
-- same stride mix as `simpleo3_mixed4_rw80`
-- same `20%` writeback rate
-- the next stride stream is chosen from a fixed random shuffle with a deterministic seed
+- [summary.csv](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/page_promotion/summary.csv)
+- [summary_chunk8.csv](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/page_promotion/summary_chunk8.csv)
+- [summary_serial.csv](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/page_promotion/summary_serial.csv)
 
-## SimpleO3 Hybrid50 Mixed4 RW80
+## Aggregate
 
-Files:
+Directories:
 
-- trace: [simpleo3_hybrid50_mixed4_rw80_200k.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/simpleo3_hybrid50_mixed4_rw80_200k.trace)
-- configs:
-  - [ddr5_simpleo3_hybrid50_mixed4_rw80_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_simpleo3_hybrid50_mixed4_rw80_linear.yaml)
-  - [ddr5_simpleo3_hybrid50_mixed4_rw80_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_simpleo3_hybrid50_mixed4_rw80_interleave.yaml)
-- stats:
-  - [simpleo3_hybrid50_mixed4_rw80_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/simpleo3_hybrid50_mixed4_rw80_linear.stats)
-  - [simpleo3_hybrid50_mixed4_rw80_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/simpleo3_hybrid50_mixed4_rw80_interleave.stats)
-- plots:
-  - [simpleo3_hybrid50_mixed4_rw80_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/simpleo3_hybrid50_mixed4_rw80_linear_bank_heatmap_percent.pdf)
-  - [simpleo3_hybrid50_mixed4_rw80_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/simpleo3_hybrid50_mixed4_rw80_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_simpleo3_hybrid50_mixed4_single_panel_mpl.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_simpleo3_hybrid50_mixed4_single_panel_mpl.pdf)
+- [traces/aggregate](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/aggregate)
+- [configs/aggregate](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/aggregate)
+- [stats/aggregate](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/aggregate)
+- [plots/aggregate](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/aggregate)
 
-Trace pattern:
+Current aggregate trace:
 
-- `200,000` SimpleO3 filtered-trace entries
-- `50%` entries follow the deterministic stream order
-- `50%` entries follow the deterministic random order
-- same stride mix and writeback rate as the other SimpleO3 mixed4 traces
+- `ls_2host_pagemig8_mixed4`
+  - host A: page migration batch-8
+  - host B: mixed4 `rw80`
+  - fixed interleave: `16` requests from A, then `16` from B
 
-## SimpleO3 Page Migration 4KB Batched
+Outputs:
 
-Files:
+- [performance_linear_vs_interleave_2host_pagemig8_mixed4.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/aggregate/performance_linear_vs_interleave_2host_pagemig8_mixed4.pdf)
+- [heatmap_ls_2host_pagemig8_mixed4_linear.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/aggregate/heatmap_ls_2host_pagemig8_mixed4_linear.pdf)
+- [heatmap_ls_2host_pagemig8_mixed4_interleave.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/aggregate/heatmap_ls_2host_pagemig8_mixed4_interleave.pdf)
 
-- trace: [simpleo3_page_migration_4k_batched_200k.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/simpleo3_page_migration_4k_batched_200k.trace)
-- configs:
-  - [ddr5_simpleo3_page_migration_4k_batched_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_simpleo3_page_migration_4k_batched_linear.yaml)
-  - [ddr5_simpleo3_page_migration_4k_batched_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_simpleo3_page_migration_4k_batched_interleave.yaml)
-- stats:
-  - [simpleo3_page_migration_4k_batched_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/simpleo3_page_migration_4k_batched_linear.stats)
-  - [simpleo3_page_migration_4k_batched_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/simpleo3_page_migration_4k_batched_interleave.stats)
-- plots:
-  - [simpleo3_page_migration_4k_batched_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/simpleo3_page_migration_4k_batched_linear_bank_heatmap_percent.pdf)
-  - [simpleo3_page_migration_4k_batched_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/simpleo3_page_migration_4k_batched_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_simpleo3_page_migration_4k_batched_single_panel_mpl.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_simpleo3_page_migration_4k_batched_single_panel_mpl.pdf)
+## Notes
 
-Trace pattern:
-
-- `200,000` SimpleO3 filtered-trace entries
-- each entry loads one cache line from the old page
-- every entry also carries a writeback address to the new page, approximating copy traffic
-- the address sequence follows the same batched `8`-line migration order as `ls_page_migration_4k_batched`
-
-## Page Migration 4KB Batched
-
-Files:
-
-- trace: [ls_page_migration_4k_batched.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/ls_page_migration_4k_batched.trace)
-- configs:
-  - [ddr5_ls_page_migration_4k_batched_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_page_migration_4k_batched_linear.yaml)
-  - [ddr5_ls_page_migration_4k_batched_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_page_migration_4k_batched_interleave.yaml)
-- stats:
-  - [ls_page_migration_4k_batched_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_page_migration_4k_batched_linear.stats)
-  - [ls_page_migration_4k_batched_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_page_migration_4k_batched_interleave.stats)
-- plots:
-  - [ls_page_migration_4k_batched_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_page_migration_4k_batched_linear_bank_heatmap_percent.pdf)
-  - [ls_page_migration_4k_batched_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_page_migration_4k_batched_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_page_migration_4k_batched_single_panel.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_page_migration_4k_batched_single_panel.pdf)
-
-Trace pattern:
-
-- repeated migration of the same `4KB` page
-- `old page = 0x80000000`
-- `new page = 0x10000000`
-- one batch moves `8` cache lines
-- batch pattern:
-
-```text
-LD old + 0 ... old + 448
-ST new + 0 ... new + 448
-```
-
-- then the next `8` cache lines are migrated
-- the whole page migration is repeated for many rounds to stabilize the stats
-
-## Page Migration 4KB
-
-Files:
-
-- trace: [ls_page_migration_4k.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/ls_page_migration_4k.trace)
-- configs:
-  - [ddr5_ls_page_migration_4k_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_page_migration_4k_linear.yaml)
-  - [ddr5_ls_page_migration_4k_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_page_migration_4k_interleave.yaml)
-- stats:
-  - [ls_page_migration_4k_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_page_migration_4k_linear.stats)
-  - [ls_page_migration_4k_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_page_migration_4k_interleave.stats)
-- plots:
-  - [ls_page_migration_4k_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_page_migration_4k_linear_bank_heatmap_percent.pdf)
-  - [ls_page_migration_4k_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_page_migration_4k_interleave_bank_heatmap_percent.pdf)
-  - [linear_vs_interleave_page_migration_4k_single_panel_mpl.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_page_migration_4k_single_panel_mpl.pdf)
-
-Trace pattern:
-
-- repeated migration of the same `4KB` page
-- `old page = 0x80000000`
-- `new page = 0x10000000`
-- interleaved/non-batched copy pattern:
-
-```text
-LD old + 0
-ST new + 0
-LD old + 64
-ST new + 64
-...
-```
-
-- the whole page migration is repeated for many rounds to stabilize the stats
+- `plots/summary_pdf` still contains a few older PDFs that have not been regrouped.
+- The grouped directories above are the current source of truth.

@@ -27,7 +27,7 @@ def parse_args():
         "--output",
         type=str,
         default=None,
-        help="Output PDF path. Defaults to <stats stem>_bank_heatmap.pdf",
+        help="Output PDF path. Defaults to heatmap_<stats stem>.pdf",
     )
     parser.add_argument(
         "--output-dir",

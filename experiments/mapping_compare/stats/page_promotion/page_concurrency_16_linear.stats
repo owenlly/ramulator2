@@ -1,0 +1,166 @@
+[Ramulator::LoadStoreTrace] [info] Loading trace file experiments/mapping_compare/page_concurrency_sweep/traces/page_concurrency_16.trace ...
+[Ramulator::LoadStoreTrace] [info] Loaded 640000 lines.
+Frontend:
+  impl: LoadStoreTrace
+
+MemorySystem:
+  impl: GenericDRAM
+  total_num_other_requests: 0
+  total_num_write_requests: 0
+  total_num_read_requests: 640000
+  memory_system_cycles: 2916916
+
+  DRAM:
+    impl: DDR5
+    total_rfm_cycles_rank1: 0
+    total_rfm_cycles_rank0: 0
+  AddrMapper:
+    impl: ChRaBgCoBaRo
+
+
+  Controller:
+    impl: Generic
+    id: Channel 0
+    avg_read_latency_0: 27.2775402
+    read_queue_len_avg_0: 34.4574585
+    write_queue_len_0: 0
+    queue_len_0: 100541730
+    num_other_reqs_0: 0
+    num_write_reqs_0: 0
+    read_latency_0: 106927249
+    priority_queue_len_avg_0: 0.0110459132
+    row_hits_0: 92514
+    priority_queue_len_0: 32220
+    row_misses_0: 5820
+    row_conflicts_0: 221644
+    read_row_misses_0: 5820
+    queue_len_avg_0: 34.468502
+    read_row_conflicts_core_0: 0
+    read_row_hits_0: 92514
+    write_queue_len_avg_0: 0
+    read_row_conflicts_0: 221644
+    write_row_misses_0: 0
+    write_row_conflicts_0: 0
+    read_queue_len_0: 100509510
+    write_row_hits_0: 0
+    read_row_hits_core_0: 0
+    read_row_misses_core_0: 0
+    num_read_reqs_0: 3919974
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+    ControllerPlugin:
+      impl: RequestDistribution
+      request_distribution_top25pct_share: 0.49997656066880225
+      request_distribution_top10pct_share: 0.31246191108680366
+      request_distribution_total_reqs: 319975
+      request_distribution_rank_counts:
+        - 319975
+      request_distribution_bank_max: 49991
+      request_distribution_bank_mean: 19998.4375
+      request_distribution_nonzero_banks: 14
+      request_distribution_bank_counts:
+        - 0
+        - 30000
+        - 49991
+        - 30000
+        - 10000
+        - 10000
+        - 10000
+        - 20000
+        - 0
+        - 29998
+        - 49989
+        - 29998
+        - 10000
+        - 10000
+        - 10000
+        - 19999
+      request_distribution_bank_stddev: 14997.333454520965
+      request_distribution_bank_min: 0
+      request_distribution_bank_cv: 0.74992526063703557
+      request_distribution_bank_gini: 0.4062225564497226
+      request_distribution_top8_share: 0.81248535041800141
+      request_distribution_top1_share: 0.15623408078756154
+      request_distribution_top4_share: 0.49997656066880225
+
+
+
+  Controller:
+    impl: Generic
+    id: Channel 1
+    read_queue_len_avg_1: 34.4068146
+    priority_queue_len_1: 32191
+    write_queue_len_1: 0
+    num_write_reqs_1: 0
+    row_hits_1: 92462
+    row_misses_1: 5839
+    avg_read_latency_1: 27.6737251
+    queue_len_avg_1: 34.4178467
+    read_queue_len_1: 100361781
+    read_row_misses_1: 5839
+    priority_queue_len_avg_1: 0.0110359704
+    read_row_hits_1: 92462
+    queue_len_1: 100393972
+    read_row_conflicts_1: 221668
+    num_read_reqs_1: 3858468
+    num_other_reqs_1: 0
+    row_conflicts_1: 221668
+    write_row_hits_1: 0
+    write_queue_len_avg_1: 0
+    write_row_misses_1: 0
+    write_row_conflicts_1: 0
+    read_row_hits_core_0: 0
+    read_row_misses_core_0: 0
+    read_latency_1: 106778185
+    read_row_conflicts_core_0: 0
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+    ControllerPlugin:
+      impl: RequestDistribution
+      request_distribution_top25pct_share: 0.49998281061991157
+      request_distribution_top10pct_share: 0.31246542590595844
+      request_distribution_total_reqs: 319965
+      request_distribution_rank_counts:
+        - 319965
+      request_distribution_bank_max: 49990
+      request_distribution_bank_mean: 19997.8125
+      request_distribution_nonzero_banks: 14
+      request_distribution_bank_counts:
+        - 0
+        - 30000
+        - 49990
+        - 29999
+        - 9999
+        - 9999
+        - 9999
+        - 20000
+        - 0
+        - 29998
+        - 49988
+        - 29998
+        - 9999
+        - 9999
+        - 9998
+        - 19999
+      request_distribution_bank_stddev: 14997.33348473467
+      request_distribution_bank_min: 0
+      request_distribution_bank_cv: 0.74994869987578239
+      request_distribution_bank_gini: 0.40623720563186594
+      request_distribution_top8_share: 0.81250136733705247
+      request_distribution_top1_share: 0.15623583829481349
+      request_distribution_top4_share: 0.49998281061991157
+
+
+
