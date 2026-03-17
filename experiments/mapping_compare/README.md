@@ -6,6 +6,7 @@ This directory currently keeps these experiments:
 - `random_mixed4_rw80`
 - `hybrid50_mixed4_rw80`
 - `simpleo3_mixed4_rw80`
+- `page_migration_4k`
 - `page_migration_4k_batched`
 
 Address-mapping definitions are documented in:
@@ -224,4 +225,37 @@ ST new + 0 ... new + 448
 ```
 
 - then the next `8` cache lines are migrated
+- the whole page migration is repeated for many rounds to stabilize the stats
+
+## Page Migration 4KB
+
+Files:
+
+- trace: [ls_page_migration_4k.trace](/home/luyi/research/ramulator2/experiments/mapping_compare/traces/ls_page_migration_4k.trace)
+- configs:
+  - [ddr5_ls_page_migration_4k_linear.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_page_migration_4k_linear.yaml)
+  - [ddr5_ls_page_migration_4k_interleave.yaml](/home/luyi/research/ramulator2/experiments/mapping_compare/configs/ddr5_ls_page_migration_4k_interleave.yaml)
+- stats:
+  - [ls_page_migration_4k_linear.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_page_migration_4k_linear.stats)
+  - [ls_page_migration_4k_interleave.stats](/home/luyi/research/ramulator2/experiments/mapping_compare/stats/ls_page_migration_4k_interleave.stats)
+- plots:
+  - [ls_page_migration_4k_linear_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_page_migration_4k_linear_bank_heatmap_percent.pdf)
+  - [ls_page_migration_4k_interleave_bank_heatmap_percent.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/bank_heatmaps_pdf/ls_page_migration_4k_interleave_bank_heatmap_percent.pdf)
+  - [linear_vs_interleave_page_migration_4k_single_panel_mpl.pdf](/home/luyi/research/ramulator2/experiments/mapping_compare/plots/summary_pdf/linear_vs_interleave_page_migration_4k_single_panel_mpl.pdf)
+
+Trace pattern:
+
+- repeated migration of the same `4KB` page
+- `old page = 0x80000000`
+- `new page = 0x10000000`
+- interleaved/non-batched copy pattern:
+
+```text
+LD old + 0
+ST new + 0
+LD old + 64
+ST new + 64
+...
+```
+
 - the whole page migration is repeated for many rounds to stabilize the stats

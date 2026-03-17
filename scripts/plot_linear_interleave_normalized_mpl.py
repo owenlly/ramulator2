@@ -115,6 +115,7 @@ def humanize_workload(stem):
         "simpleo3_random_mixed4_rw80": "SimpleO3 Random Mixed4 RW80",
         "simpleo3_hybrid50_mixed4_rw80": "SimpleO3 Hybrid50 Mixed4 RW80",
         "simpleo3_page_migration_4k_batched": "SimpleO3 Page Migration 4KB Batched",
+        "page_migration_4k": "Page Migration 4KB",
         "page_migration_4k_batched": "Page Migration 4KB Batched",
     }
     return labels.get(stem, stem)

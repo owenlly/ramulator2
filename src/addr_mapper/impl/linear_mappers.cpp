@@ -129,7 +129,7 @@ class MOP4CLXORRowBits final : public LinearMapperBase, public Implementation {
     IAddrMapper,
     MOP4CLXORRowBits,
     "MOP4CLXORRowBits",
-    "Applies a MOP4CLXOR variant that also XORs selected row bits into channel, bankgroup, and bank."
+    "Applies a custom interleave mapping that XORs selected row and column bits into channel, bankgroup, and bank."
   );
 
   private:
@@ -162,19 +162,25 @@ class MOP4CLXORRowBits final : public LinearMapperBase, public Implementation {
 
     void apply(Request& req) override {
       req.addr_vec.resize(m_num_levels, -1);
-      Addr_t addr = req.addr >> m_tx_offset;
+      const Addr_t pa = req.addr;
+      auto bit = [pa](int idx) -> int {
+        return static_cast<int>((pa >> idx) & 0x1);
+      };
+      auto bits = [pa](int hi, int lo) -> int {
+        return static_cast<int>((pa >> lo) & ((Addr_t(1) << (hi - lo + 1)) - 1));
+      };
 
-      const int col_low = slice_lower_bits(addr, 2);
-      const int ch_raw = slice_lower_bits(addr, 1);
-      const int bg_raw = slice_lower_bits(addr, 1);
-      const int bank_raw = slice_lower_bits(addr, 3);
-      const int col_high = slice_lower_bits(addr, 5);
-      const int row = slice_lower_bits(addr, 18);
-
-      const int channel = ch_raw ^ (col_low & 0x1) ^ ((row >> 3) & 0x1);
-      const int bankgroup = bg_raw ^ ((col_low >> 1) & 0x1) ^ ((row >> 4) & 0x1);
-      const int bank = bank_raw ^ (row & 0x7);
-      const int column = col_low | (col_high << 2);
+      // Mapping on physical address bits:
+      // channel = PA[8] ^ PA[6] ^ PA[21]
+      // bg      = PA[7] ^ PA[22]
+      // bank    = PA[11:9] ^ PA[20:18]
+      // col     = {PA[17:13], PA[7:6]}
+      // row     = PA[35:18]
+      const int channel = bit(8) ^ bit(6) ^ bit(21);
+      const int bankgroup = bit(7) ^ bit(22);
+      const int bank = bits(11, 9) ^ bits(20, 18);
+      const int column = (bits(17, 13) << 2) | bits(7, 6);
+      const int row = bits(35, 18);
 
       req.addr_vec[m_channel_bits_idx] = channel;
       req.addr_vec[m_rank_bits_idx] = 0;
