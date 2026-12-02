@@ -13,8 +13,8 @@ MemorySystem:
       preset: DDR5_32Gb_x4
       channel: 2
       rank: 1
-      bankgroup: 2
-      bank: 8
+      bankgroup: 1
+      bank: 16
       row: 262144
     timing:
       preset: DDR5_3200AN

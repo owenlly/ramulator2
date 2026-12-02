@@ -1,5 +1,7 @@
 # Mapping Compare
 
+For the two paper reproduction configurations, see [CXLEAK_AE.md](../../CXLEAK_AE.md).
+
 This directory now uses a group-based layout:
 
 - [traces](/home/luyi/research/ramulator2/experiments/mapping_compare/traces)

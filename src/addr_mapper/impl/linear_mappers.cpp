@@ -134,12 +134,18 @@ class MOP4CLXORRowBits final : public LinearMapperBase, public Implementation {
 
   private:
     int m_channel_bits_idx = -1;
+    int m_channel_row_bit = 22;
     int m_rank_bits_idx = -1;
     int m_bankgroup_bits_idx = -1;
     int m_bank_bits_idx = -1;
 
   public:
-    void init() override { };
+    void init() override {
+      m_channel_row_bit = param<int>("channel_row_bit").default_val(22);
+      if (m_channel_row_bit != 21 && m_channel_row_bit != 22) {
+        throw std::runtime_error("channel_row_bit must be 21 (archived mapping) or 22 (current mapping).");
+      }
+    };
 
     void setup(IFrontEnd* frontend, IMemorySystem* memory_system) override {
       LinearMapperBase::setup(frontend, memory_system);
@@ -149,13 +155,25 @@ class MOP4CLXORRowBits final : public LinearMapperBase, public Implementation {
       m_bankgroup_bits_idx = m_dram->m_levels("bankgroup");
       m_bank_bits_idx = m_dram->m_levels("bank");
 
-      if (m_addr_bits[m_channel_bits_idx] != 1 ||
-          m_addr_bits[m_bankgroup_bits_idx] != 1 ||
-          m_addr_bits[m_bank_bits_idx] != 3 ||
-          m_addr_bits[m_col_bits_idx] != 7 ||
-          m_addr_bits[m_row_bits_idx] != 18) {
+      const bool with_bankgroup =
+        m_addr_bits[m_channel_bits_idx] == 1 &&
+        m_addr_bits[m_bankgroup_bits_idx] == 1 &&
+        m_addr_bits[m_bank_bits_idx] == 3 &&
+        m_addr_bits[m_col_bits_idx] == 7 &&
+        m_addr_bits[m_row_bits_idx] == 18;
+
+      const bool without_bankgroup =
+        m_addr_bits[m_channel_bits_idx] == 1 &&
+        m_addr_bits[m_bankgroup_bits_idx] == 0 &&
+        m_addr_bits[m_bank_bits_idx] == 4 &&
+        m_addr_bits[m_col_bits_idx] == 7 &&
+        m_addr_bits[m_row_bits_idx] == 18;
+
+      if (!with_bankgroup && !without_bankgroup) {
         throw std::runtime_error(
-          "MOP4CLXORRowBits requires channel=1 bit, bankgroup=1 bit, bank=3 bits, column=7 bits, and row=18 bits."
+          "MOP4CLXORRowBits requires either "
+          "(channel=1, bankgroup=1, bank=3, column=7, row=18) or "
+          "(channel=1, bankgroup=0, bank=4, column=7, row=18)."
         );
       }
     }
@@ -170,17 +188,31 @@ class MOP4CLXORRowBits final : public LinearMapperBase, public Implementation {
         return static_cast<int>((pa >> lo) & ((Addr_t(1) << (hi - lo + 1)) - 1));
       };
 
-      // Mapping on physical address bits:
-      // channel = PA[8] ^ PA[6] ^ PA[21]
-      // bg      = PA[7] ^ PA[22]
-      // bank    = PA[11:9] ^ PA[20:18]
-      // col     = {PA[17:13], PA[7:6]}
-      // row     = PA[35:18]
-      const int channel = bit(8) ^ bit(6) ^ bit(21);
-      const int bankgroup = bit(7) ^ bit(22);
-      const int bank = bits(11, 9) ^ bits(20, 18);
+      int channel = -1;
+      int bankgroup = 0;
+      int bank = -1;
       const int column = (bits(17, 13) << 2) | bits(7, 6);
       const int row = bits(35, 18);
+
+      if (m_addr_bits[m_bankgroup_bits_idx] == 1) {
+        // Mapping on physical address bits:
+        // channel = PA[8] ^ PA[6] ^ PA[channel_row_bit]
+        // bg      = PA[7] ^ PA[22]
+        // bank    = PA[11:9] ^ PA[20:18]
+        // col     = {PA[17:13], PA[7:6]}
+        // row     = PA[35:18]
+        channel = bit(8) ^ bit(6) ^ bit(m_channel_row_bit);
+        bankgroup = bit(7) ^ bit(22);
+        bank = bits(11, 9) ^ bits(20, 18);
+      } else {
+        // Mapping on physical address bits without bankgroups:
+        // channel = PA[8] ^ PA[6] ^ PA[channel_row_bit]
+        // bank    = PA[12:9] ^ PA[21:18]
+        // col     = {PA[17:13], PA[7:6]}
+        // row     = PA[35:18]
+        channel = bit(8) ^ bit(6) ^ bit(m_channel_row_bit);
+        bank = bits(12, 9) ^ bits(21, 18);
+      }
 
       req.addr_vec[m_channel_bits_idx] = channel;
       req.addr_vec[m_rank_bits_idx] = 0;
@@ -220,8 +252,35 @@ class ChRaBgCoBaRo final : public LinearMapperBase, public Implementation {
 
     void apply(Request& req) override {
       req.addr_vec.resize(m_num_levels, -1);
-      Addr_t addr = req.addr >> m_tx_offset;
+      if (m_addr_bits[m_channel_bits_idx] == 1 &&
+          m_addr_bits[m_rank_bits_idx] == 0 &&
+          m_addr_bits[m_bankgroup_bits_idx] == 0 &&
+          m_addr_bits[m_bank_bits_idx] == 4 &&
+          m_addr_bits[m_col_bits_idx] == 7 &&
+          m_addr_bits[m_row_bits_idx] == 18) {
+        const Addr_t pa = req.addr;
+        auto bit = [pa](int idx) -> int {
+          return static_cast<int>((pa >> idx) & 0x1);
+        };
+        auto bits = [pa](int hi, int lo) -> int {
+          return static_cast<int>((pa >> lo) & ((Addr_t(1) << (hi - lo + 1)) - 1));
+        };
 
+        // Mapping on physical address bits:
+        // channel = PA[6]
+        // bank    = {PA[17], PA[16], PA[15], PA[7]}
+        // col     = PA[14:8]
+        // row     = PA[35:18]
+        req.addr_vec[m_channel_bits_idx] = bit(6);
+        req.addr_vec[m_rank_bits_idx] = 0;
+        req.addr_vec[m_bankgroup_bits_idx] = 0;
+        req.addr_vec[m_col_bits_idx] = bits(14, 8);
+        req.addr_vec[m_bank_bits_idx] = (bits(17, 15) << 1) | bit(7);
+        req.addr_vec[m_row_bits_idx] = bits(35, 18);
+        return;
+      }
+
+      Addr_t addr = req.addr >> m_tx_offset;
       req.addr_vec[m_channel_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_channel_bits_idx]);
       req.addr_vec[m_rank_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_rank_bits_idx]);
       req.addr_vec[m_bankgroup_bits_idx] = slice_lower_bits(addr, m_addr_bits[m_bankgroup_bits_idx]);

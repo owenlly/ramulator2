@@ -35,3 +35,4 @@ MemorySystem:
 
   AddrMapper:
     impl: MOP4CLXORRowBits
+    channel_row_bit: 21

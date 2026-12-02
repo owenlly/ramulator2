@@ -34,8 +34,7 @@ option(YAML_BUILD_SHARED_LIBS "Build yaml-cpp as a shared library" OFF)
 FetchContent_Declare(
   yaml-cpp                             
   GIT_REPOSITORY https://github.com/jbeder/yaml-cpp.git
-  GIT_TAG        yaml-cpp-0.7.0                        
-  SOURCE_DIR     ${CMAKE_SOURCE_DIR}/ext/yaml-cpp
+  GIT_TAG        0579ae3d976091d7d664aa9d2527e0d0cff25763                        
 )
 FetchContent_MakeAvailable(yaml-cpp)
 include_directories(${yaml-cpp_SOURCE_DIR}/include)
@@ -45,8 +44,7 @@ message("Configuring spdlog...")
 FetchContent_Declare(
   spdlog                             
   GIT_REPOSITORY https://github.com/gabime/spdlog.git
-  GIT_TAG        v1.11.0     
-  SOURCE_DIR     ${CMAKE_SOURCE_DIR}/ext/spdlog
+  GIT_TAG        ad0e89cbfb4d0c1ce4d097e134eb7be67baebb36     
 )
 FetchContent_MakeAvailable(spdlog)
 include_directories(${spdlog_SOURCE_DIR}/include)
@@ -56,8 +54,7 @@ message("Configuring argparse...")
 FetchContent_Declare(
     argparse
     GIT_REPOSITORY https://github.com/p-ranav/argparse.git
-    GIT_TAG        v2.9     
-    SOURCE_DIR     ${CMAKE_SOURCE_DIR}/ext/argparse
+    GIT_TAG        997da9255618311d1fcb0135ce86022729d1f1cb     
 )
 FetchContent_MakeAvailable(argparse)
 include_directories(${argparse_SOURCE_DIR}/include)
@@ -68,7 +65,7 @@ include_directories(${CMAKE_SOURCE_DIR}/src)
 
 add_library(ramulator SHARED)
 set_target_properties(ramulator PROPERTIES
-  LIBRARY_OUTPUT_DIRECTORY  ${PROJECT_SOURCE_DIR}
+  LIBRARY_OUTPUT_DIRECTORY  ${PROJECT_BINARY_DIR}
 )
 target_link_libraries(
   ramulator 
